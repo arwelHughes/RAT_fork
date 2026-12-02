@@ -1,4 +1,4 @@
-function [outProject,result,pmpd] = processParamonteRuns(problem,controls,chainName,chainTrim)
+function [outProject,result] = processParamonteRuns(problem,controls,sampler,chainTrim)
 
 % problem = load(name);
 % problem = problem.twentyMNProblem;
@@ -8,14 +8,9 @@ function [outProject,result,pmpd] = processParamonteRuns(problem,controls,chainN
 [problemStruct,controls] = parseClassToStructs(problem,controls);
 fitNames = getFitNames(problemStruct);
 
-pm = paramonte();
-pmpd = pm.ParaDRAM();
 
-chainFile = fullfile('paramonte_out',chainName);
-pmpd.readChain(chainFile);
-
-chainTable = pmpd.chainList{1}.df;
-
+ch = sampler.readChain();
+chainTable = ch{:}.df;
 chain = chainTable{2:end,8:end};
 
 npoints = floor(chainTrim * size(chain,1));

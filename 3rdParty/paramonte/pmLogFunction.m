@@ -12,7 +12,7 @@ classdef pmLogFunction
     
     methods 
         
-        function logFuncVal = get(obj,pars)
+        function logFuncVal = getLogFunc(obj,pars)
             
             problem = obj.problemStruct;            
             problem.fitParams = pars;
@@ -23,6 +23,7 @@ classdef pmLogFunction
 
             problem = unpackParams(problem);
             
+            problem.fitParams = problem.fitParams';
             result = reflectivityCalculation_mex(problem,obj.controls);
             chi = result.calculationResults.sumChi;
             logFuncVal = -chi/2;
@@ -33,11 +34,11 @@ classdef pmLogFunction
             end
             
             % Now apply the priors where necessary. 
-            priorfun = @(th,mu,sig) sum(((th-mu)./sig).^2);
+            % priorfun = @(th,mu,sig) sum(((th-mu)./sig).^2);
+            % 
+            % val = priorfun(problem.fitParams,obj.priors(:,1),obj.priors(:,2));
 
-            val = priorfun(problem.fitParams,obj.priors(:,1),obj.priors(:,2));
-
-            logFuncVal = logFuncVal + val;           
+            logFuncVal = logFuncVal; % + val;           
 
         end   
     end

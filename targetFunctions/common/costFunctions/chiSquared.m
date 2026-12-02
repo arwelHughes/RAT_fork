@@ -11,6 +11,6 @@ function chi2 = chiSquared(shiftedData,reflectivity,nParams)
     terms = ((y-fit)./eb).^2;
     terms(terms==Inf)=0;
     
-    chi2 = sum(terms)/(N-nParams);
+    chi2 = sum(terms);%/(N-nParams);
 
 end

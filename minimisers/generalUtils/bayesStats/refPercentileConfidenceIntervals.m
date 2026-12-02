@@ -67,7 +67,7 @@ numberOfSims = size(chain,1);   %will be = nsimu
 
 % To speed things up, we'll take a random sample of the chain, rather than
 % calculating >20000 reflectivities...
-nsample = 1000;
+nsample = 10000;
 isample = ceil(rand(nsample,1)*numberOfSims);
 sampleChi = zeros(nsample,1);
 
